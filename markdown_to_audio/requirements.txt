@@ -1,0 +1,4 @@
+Flask>=3.0,<4.0
+Markdown>=3.5
+beautifulsoup4>=4.12
+piper-tts

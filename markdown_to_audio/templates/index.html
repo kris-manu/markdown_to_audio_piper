@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Markdown to Audio</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #f4f7fb; color: #182230; }
+    main { width: min(720px, calc(100% - 32px)); margin: 7vh auto; }
+    .panel { background: white; border: 1px solid #e2e8f0; border-radius: 18px; padding: 32px; box-shadow: 0 12px 40px #1725540d; }
+    h1 { margin: 0 0 8px; font-size: clamp(28px, 5vw, 38px); }
+    .muted { color: #64748b; margin-top: 0; }
+    input[type=file] { width: 100%; padding: 18px; border: 1px dashed #94a3b8; border-radius: 12px; background: #f8fafc; margin: 18px 0; }
+    button, .download { display: inline-block; border: 0; border-radius: 10px; padding: 12px 18px; background: #176b55; color: white; font-weight: 650; text-decoration: none; cursor: pointer; }
+    button:hover, .download:hover { background: #105440; }
+    .alert { padding: 12px 14px; background: #fff1f2; color: #9f1239; border-radius: 10px; margin: 12px 0; }
+    .result { border-top: 1px solid #e2e8f0; margin-top: 28px; padding-top: 22px; }
+    audio { width: 100%; margin: 12px 0 16px; }
+    .hint { font-size: 14px; color: #64748b; margin-top: 22px; }
+  </style>
+</head>
+<body>
+<main>
+  <section class="panel">
+    <h1>Markdown to Audio</h1>
+    <p class="muted">Upload a Markdown file, convert its readable content into speech, then listen or download the audio.</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% for message in messages %}<div class="alert">{{ message }}</div>{% endfor %}
+    {% endwith %}
+
+    <form method="post" enctype="multipart/form-data">
+      <label for="markdown_file"><strong>Select a Markdown file</strong></label>
+      <input id="markdown_file" name="markdown_file" type="file" accept=".md,.markdown,text/markdown" required>
+      <button type="submit">Generate audio</button>
+    </form>
+
+    {% if audio_file %}
+    <div class="result">
+      <h2>Your audio is ready</h2>
+      <audio controls autoplay src="{{ audio_file }}">Your browser does not support audio playback.</audio>
+      <a class="download" href="{{ url_for('download', file_id=audio_file.split('/')[-1]) }}">Download WAV</a>
+    </div>
+    {% endif %}
+
+    <p class="hint">Runs locally with the Piper neural voice model: {{ voice }}. After the one-time model download, conversion works offline.</p>
+  </section>
+</main>
+</body>
+</html>
